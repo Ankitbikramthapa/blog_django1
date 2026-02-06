@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Posts</title>
+    <link rel="stylesheet" href="{% static 'blog/posts.css' %}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="{% url 'home' %}" class="logo">MyBlog</a>
+    <ul>
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="{% url 'posts' %}">Posts</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+        {% if user.is_authenticated %}
+    <li><a href="{% url 'create_post' %}">Write</a></li>
+{% endif %}
+
+    </ul>
+</nav>
+
+<!-- POSTS -->
+    <div class="container">
+        <h1 class="page-title">Latest Posts</h1>
+
+        {% for post in posts %}
+            <div class="post">
+                <h2>{{ post.title }}</h2>
+                <p class="meta">
+                    By {{ post.author }} • {{ post.created_at|date:"M d, Y" }}
+                </p>
+                <p>{{ post.content|truncatewords:40 }}</p>
+                <a href="#" class="read-more">Read more →</a>
+            </div>
+        {% empty %}
+            <p>No posts available.</p>
+        {% endfor %}
+    </div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 MyBlog. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

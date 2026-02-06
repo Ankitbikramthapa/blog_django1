@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Blog</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'post_list' %}">Posts</a>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'create_post' %}">Write</a>
+        <span>Hello, {{ user.username }}</span>
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home | MyBlog</title>
+    <link rel="stylesheet" href="{% static 'blog/home.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">My<span>Blog</span></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'posts' %}">Posts</a>
+        <a href="{% url 'about' %}">About</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn-outline">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-outline">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Publish your passions, your way</h1>
+        <p>Create a beautiful blog, share your thoughts, and let the world hear your voice.</p>
+        <a href="{% url 'posts' %}" class="btn-primary">Explore Posts</a>
+    </div>
+</section>
+
+</body>
+</html>

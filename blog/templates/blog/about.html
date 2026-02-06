@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About | MyBlog</title>
+    <link rel="stylesheet" href="{% static 'blog/about.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">My<span>Blog</span></div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'posts' %}">Posts</a>
+        <a href="{% url 'about' %}">About</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="btn-outline">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn-outline">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="about">
+    <div class="about-card">
+        <h1>About This Blog</h1>
+        <p>
+            MyBlog is a space where ideas, stories, and perspectives come together.
+            Built using <strong>Django</strong>, this platform is designed to be clean,
+            minimal, and focused on meaningful content.
+        </p>
+
+        <p>
+            Whether it’s tech, life experiences, or creative writing — this blog exists
+            to share thoughts that matter.
+        </p>
+
+        <p class="signature">— Created with ❤️ and Django</p>
+    </div>
+</section>
+
+</body>
+</html>

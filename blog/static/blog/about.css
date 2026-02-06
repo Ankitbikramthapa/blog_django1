@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0F766E, #115E59);
+    color: #ECFEFF;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #F97316;
+}
+
+.navbar nav a {
+    margin-left: 24px;
+    text-decoration: none;
+    color: #ECFEFF;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #FDBA74;
+}
+
+.btn-outline {
+    border: 2px solid #F97316;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.btn-outline:hover {
+    background-color: #F97316;
+    color: #134E4A;
+}
+
+/* ABOUT SECTION */
+.about {
+    height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 50px;
+    max-width: 800px;
+    border-radius: 16px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.about-card h1 {
+    font-size: 42px;
+    margin-bottom: 25px;
+    color: #F97316;
+}
+
+.about-card p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: #CCFBF1;
+}
+
+.signature {
+    margin-top: 30px;
+    font-style: italic;
+    color: #FDBA74;
+}
